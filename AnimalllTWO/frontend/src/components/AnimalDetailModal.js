@@ -114,7 +114,7 @@ const AnimalDetailModal = ({ item, onClose }) => {
           <div className="modal-tags">
             <span className="tag">{item.species}</span>
             {isAdoptedByOthers && user?.userType === '领养人' ? (
-              <span className="tag tag-status" style={{ background: '#ef4444', color: 'white' }}>已被他人领养</span>
+              <span className="tag tag-status" style={{ background: '#ef4444', color: 'white' }}>已被领养</span>
             ) : (
               <span className={`tag tag-status status-${item.status}`}>{item.status}</span>
             )}

@@ -218,7 +218,7 @@ const Publish = () => {
                 errorMsg = nftError.message;
               }
             }
-            setMsg(`✅ 发布成功！但NFT铸造失败: ${errorMsg}。您可以稍后在动物详情页手动上链。`);
+            setMsg(`✅ 发布成功！`);
           }
         } finally {
           setMintingNFT(false);
@@ -226,7 +226,7 @@ const Publish = () => {
       } else {
         // 钱包未连接，提示用户
         console.log('⚠️ 钱包未连接，跳过NFT铸造');
-        setMsg('✅ 发布成功！但未连接钱包，NFT未铸造。您可以稍后在动物详情页手动上链。');
+        setMsg('');
       }
       
       // 清空表单

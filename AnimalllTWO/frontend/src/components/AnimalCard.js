@@ -81,7 +81,7 @@ const AnimalCard = ({ item, onClick, showAdoptedStatus = false }) => {
     if (isAdoptedByOthers && user?.userType === '领养人' && !showAdoptedStatus) {
       e.preventDefault();
       e.stopPropagation();
-      alert('该动物已被他人领养');
+      alert('该动物已被领养');
       return;
     }
     
@@ -143,7 +143,7 @@ const AnimalCard = ({ item, onClick, showAdoptedStatus = false }) => {
             // 在首页等其他页面，如果是我领养的动物，显示"已领养"
             <span className={`tag tag-status status-已领养`}>已领养</span>
           ) : isAdoptedByOthers && user?.userType === '领养人' ? (
-            <span className="tag tag-status" style={{ background: '#ef4444', color: 'white' }}>已被他人领养</span>
+            <span className="tag tag-status" style={{ background: '#ef4444', color: 'white' }}>已被领养</span>
           ) : (
             <span className={`tag tag-status status-${item.status}`}>{item.status}</span>
           )}
