@@ -321,9 +321,9 @@ const History = () => {
           <div className="history-timeline">
             {filteredHistory.map((item, index) => (
               <div key={index} className="history-item">
-                <div className="history-item-icon">
+                {/* <div className="history-item-icon">
                   {getTypeIcon(item.type)}
-                </div>
+                </div> */}
                 {(item.type === 'animal' || item.type === 'adoption') && item.animalCover && (
                   <div className="history-item-image">
                     <img 
