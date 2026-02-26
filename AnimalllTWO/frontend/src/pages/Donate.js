@@ -27,7 +27,7 @@ const weiToCny = (weiAmount) => {
 const Donate = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
-  const { projects, history, makeDonation: makeDonationAPI, addProject } = useDonation();
+  const { projects, makeDonation: makeDonationAPI, addProject } = useDonation();
   const { account, isConnected, connect } = useWallet();
   const [amount, setAmount] = useState('50');
   const [method, setMethod] = useState('微信');
@@ -487,42 +487,7 @@ const Donate = () => {
             </div>
           )}
 
-          {!isRescueOrganization && (
-            <div className="donate-section">
-              <div className="section-header">
-                <h2 className="section-title">📊 我的捐赠记录</h2>
-                <p className="section-subtitle">查看您的爱心捐赠历史</p>
-              </div>
-              
-              <div className="donation-history">
-                {history.length === 0 ? (
-                  <div className="empty-history">
-                    <div className="empty-icon">💝</div>
-                    <p>暂无捐赠记录</p>
-                    <p>开始您的第一次爱心捐赠吧！</p>
-                  </div>
-                ) : (
-                  history.map((h, i) => (
-                    <div key={i} className="history-item">
-                      <div className="history-header">
-                        <div className="history-amount">¥{h.amount}</div>
-                        <div className="history-method">{h.method}</div>
-                      </div>
-                      <div className="history-details">
-                        <div className="history-time">{new Date(h.createdAt).toLocaleString()}</div>
-                        <div className="history-tx">
-                          TX: {h.transaction?.txHash ? h.transaction.txHash.slice(0, 12) + '...' : 'N/A'}
-                        </div>
-                        {h.project && (
-                          <div className="history-project">项目：{h.project.title || h.project}</div>
-                        )}
-                      </div>
-                    </div>
-                  ))
-                )}
-              </div>
-            </div>
-          )}
+         
         </div>
       </div>
       <BackButton />

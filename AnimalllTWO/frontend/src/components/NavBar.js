@@ -94,12 +94,12 @@ const NavBar = () => {
           首页
         </Link>
         {/* 捐赠中心：仅救助组织可见，游客和领养人不可见 */}
-        {user && user.userType === '救助组织' && (
+        {user && (user.userType === '救助组织'  || user.userType === '捐赠者') && (
           <Link 
             to="/donate" 
             className={`nav-link ${isActive('/donate') ? 'active' : ''}`}
           >
-            💝 捐赠中心
+             捐赠中心
           </Link>
         )}
         {user && user.userType === '救助组织' && (
@@ -145,7 +145,7 @@ const NavBar = () => {
             to="/history" 
             className={`nav-link ${isActive('/history') ? 'active' : ''}`}
           >
-            📜 历史记录
+             历史记录
           </Link>
         )}
         {user ? (
